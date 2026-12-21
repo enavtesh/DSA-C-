@@ -1,0 +1,41 @@
+📌 What is replace()?
+
+replace() is a function of the C++ Standard Library that replaces part of a string with another string.
+
+🔹 1. Basic Syntax
+
+str.replace(pos, len, newStr);
+✔ Meaning:
+pos → starting index
+len → number of characters to remove
+newStr → string to insert
+
+
+🔹 2. Simple Example
+string s = "Hello World";
+s.replace(6, 5, "C++");
+
+👉 Output: Hello C++
+
+
+🔹 3. Replace 1 char → multiple chars
+string s = "a b c";
+s.replace(1, 1, "@40");
+
+👉 Output: a@40b c
+
+✔ Allowed ✅
+
+
+🔹 4. Replace multiple chars → 1 char
+string s = "abcdef";
+s.replace(2, 3, "X");
+
+👉 Output: abXf
+
+
+🔹 5. Replace entire string
+string s = "hello";
+s.replace(0, s.length(), "world");
+
+👉 Output: world

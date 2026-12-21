@@ -1,0 +1,151 @@
+Strings in C++ are objects of the std::string class. They are used to 
+represent and manipulate sequences of characters.
+1)
+👉 Iska simple matlab:
+
+C++ me string koi normal array nahi hoti
+Balki wo ek object hoti hai jo std::string class se banti hai
+2)
+👉 Aur ye object:
+
+Characters (letters, words) ko store karta hai
+Aur unpe kaam karne ke liye already built-in functions deta hai
+
+🔥 ======================1. Two Pointer Pattern======================
+
+👉 =======Kab use karein:=======
+
+Palindrome
+Reverse
+Pair comparison
+
+💡======= Logic:=======
+start = 0, end = n-1
+Compare → move inward
+
+🧩======= Problems:=======
+Valid Palindrome ⭐
+Reverse String
+Remove duplicates (sorted)
+
+🧠======= पहचान कैसे करें?=======
+
+“from both ends”
+“reverse”
+“palindrome”
+
+🔥====================== 2. Sliding Window Pattern======================
+
+👉======= Kab use karein:=======
+Substring problems
+Continuous elements
+
+💡 =======Logic:=======
+Window expand → shrink
+Maintain condition
+
+🧩======= Problems:=======
+Longest substring without repeating ⭐
+Minimum window substring
+Max sum subarray
+
+🧠======= पहचान:=======
+👉 “longest substring”, “smallest window”
+
+🔥====================== 3. Hashing / Frequency Pattern======================
+
+👉======= Kab use karein:=======
+
+Counting
+Matching characters
+💡======= Logic:=======
+Use array/map
+Store frequency=======
+🧩 =======Problems:
+Anagram check ⭐
+First non-repeating character
+Count characters
+🧠======= पहचान:=======  
+
+👉 “count”, “frequency”, “unique”
+
+🔥====================== 4. Expand Around Center======================
+
+👉 Kab use karein:
+
+Palindromic substring
+💡 Logic:
+Har index ko center maan lo
+Left & right expand karo
+🧩 Problems:
+Longest Palindromic Substring ⭐
+🔥================= 5. Sorting Pattern======================
+
+👉 Kab use karein:
+
+Order matter nahi karta
+💡 Logic:
+Sort → compare
+🧩 Problems:
+Anagram (sorting method)
+Group anagrams
+
+🔥====================== 6. Stack Pattern======================
+
+👉 Kab use karein:
+
+Nested structure
+💡 Logic:
+Push / Pop
+🧩 Problems:
+Valid Parentheses ⭐
+Remove duplicates
+🔥====================== 7. Prefix / Suffix Pattern======================
+
+👉 Kab use karein:
+
+Matching start/end
+🧩 Problems:
+Longest Common Prefix ⭐
+⚡ MOST IMPORTANT (Top Interview Set)
+
+//====================================================================================================
+👉 Agar tum sirf ye kar lo, selection chances high 🔥
+
+Valid Palindrome
+Reverse String
+Anagram Check
+Longest Substring Without Repeating
+Longest Palindromic Substring
+Valid Parentheses
+First Unique Character
+🧠 How to Identify Pattern (Golden Trick)
+
+👉 Question padte hi socho:
+
+Palindrome? → Two pointer
+Substring? → Sliding window
+Count? → Hashing
+Brackets? → Stack
+🚀 Practice Roadmap (BEST)
+Step 1:
+
+👉 Easy (2 pointer + hashing)
+
+Step 2:
+
+👉 Medium (sliding window)
+
+Step 3:
+
+👉 Hard (palindrome + DP)
+
+🎯 Mini Challenge (Try Now)
+
+👉 Check which pattern:
+
+"A man, a plan..." → ?
+"abcabcbb" → ?
+"anagram / nagaram" → ?
+
+If you want next level 🔥:
