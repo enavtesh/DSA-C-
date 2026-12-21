@@ -1,0 +1,496 @@
+`
+
+https://chatgpt.com/share/6952c66e-f664-8001-983f-ed68bda80d94
+
+// Function :
+📌 What is a Function?
+
+A function is a block of code that performs a specific task and can be used again and again.
+
+👉 Instead of writing the same code many times, we write it once inside a function and call it whenever needed.
+
+
+👉 -----------------------NOTED :--------------------------------------------------------------------------------
+->  function execution of program always start from main() function without main function program will not be executed.
+-> Other function runs only if main function call them .
+-------------------------------------------------------------------------------------------------------------------
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="https://images.openai.com/thumbnails/url/kcUSinicu5mVUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw7OLk5PDQ42cCvxzzIpL0_0MUwNDsr38MvzKAi0CDJP8g1NTyk3dqr0LvApiUhLLDIvVSsGAI_4JwA" alt="" height="400" width="300">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/ProgramCallStack2_en.svg" alt=""height="400" width="300">
+
+<img src="https://icarus.cs.weber.edu/~dab/cs1410/textbook/6.Functions/images/function_call.png" alt="" height="400" width="300">
+</body>
+</html>
+----------------------------
+🧠 Why do we need Functions?
+
+Functions help us to:
+
+Reduce code repetition
+
+Make code readable
+
+Divide a big program into small parts
+
+Easy debugging & maintenance
+
+Save time and effort
+
+----------------------------------------------------
+📐 Basic Structure of a Function (C / C++)
+
+return_type function_name(parameters) {
+    // function body
+    return value;
+}
+
+
+🧠 Step-by-Step Flow (Simple Language)
+┌────────────┐
+│   main()   │
+└─────┬──────┘
+      │  Function Call
+      ▼
+┌──────────────────┐
+│   Function()     │
+│ ─ Parameters     │
+│ ─ Local Variables│
+│ ─ Logic          │
+└─────┬────────────┘
+      │  return value
+      ▼
+┌────────────┐
+│   main()   │
+└────────────┘
+
+🔹 Stack Memory Diagram (Very Important for Exams)
+STACK (Top ↓)
+
+┌──────────────────────┐
+│ Function Activation  │
+│ ─ Parameters         │
+│ ─ Local Variables    │
+│ ─ Return Address     │
+└──────────────────────┘
+│ main() Activation    │
+└──────────────────────┘
+
+
+✔ Function finishes → stack memory cleared automatically
+
+🔹 Function with Arguments & Return (Visual)
+main()
+  |
+  |  add(10, 20)
+  ▼
+add(a=10, b=20)
+  |
+  |  return 30
+  ▼
+main()
+
+🔹 Function Types Diagram (Based on Arguments & Return)
+                 FUNCTION
+                    |
+   ┌───────────┬───────────┬───────────┬───────────┐
+   |           |           |           |
+No Arg       Arg        No Arg        Arg
+No Return    No Return   Return        Return
+
+
+---------------------------------📐 Basic Structure of a Function (C / C++)--------------------------
+
+return_type function_name(parameters) {
+    // function body
+    return value;
+}
+
+
+
+🔍 Parts of a Function (Explained)
+1️⃣ Return Type
+
+Tells what type of value the function will return.
+
+Examples:
+
+int → returns integer
+
+float → returns decimal
+
+void → returns nothing
+
+int sum();     // returns integer
+void show();  // returns nothing
+
+2️⃣ Function Name
+
+Name used to call the function
+
+Should be meaningful
+
+addNumbers()
+calculateSalary()
+
+3️⃣ Parameters (Arguments)
+
+Values passed to the function
+
+They act as input
+
+int add(int a, int b)
+
+
+Here a and b are parameters.
+
+4️⃣ Function Body
+
+Contains the actual logic
+
+Written inside { }
+
+{
+    int sum = a + b;
+    return sum;
+}
+
+5️⃣ Return Statement
+
+Sends result back to the calling function
+Not used in void functions
+
+return sum;
+
+
+--------------------------------------🔄 Function Call-------------------------------------------
+
+
+When we want to use a function
+
+int result = add(10, 20);
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="https://www.trytoprogram.com/images/cpp-function.jpg" alt=""  height="400" width="500">
+    <img src="https://media.geeksforgeeks.org/wp-content/uploads/20230316114528/Function-Call-Stack-in-C.png" alt="" height="400" width="500">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Call_by_value_and_call_by_reference.png" alt="" height="400" width="500">
+    <img src="https://miro.medium.com/v2/resize%3Afit%3A1000/0%2AujZ29S23Id5WLn6j.gif" alt=""height="400" width="500" >
+</body>
+</html>
+
+//-------------------------------------Return Statement-------------------------------
+🔹 What is a return Statement?
+
+👉 return statement ka use hota hai:
+
+Function se value wapas bhejne ke liye (caller ko)
+Function ki execution turant end karne ke liye
+
+🔑 One-line Definition (Hinglish)
+return = result bhejna + function ko turant exit karna
+
+🔹 Simple Example
+int sum(int a, int b) {
+    return a + b;
+}
+
+Yahan kya ho raha hai?
+a + b calculate hua
+return a + b;
+value caller ko bhej di
+function yahin khatam ho gaya
+
+🔹 Function Call Side
+int ans = sum(5, 3);
+
+
+➡️ sum(5,3) ne 8 return kiya
+➡️ ans ke andar 8 store ho gaya
+
+🔹 Important Points (Exam + DSA)
+
+1)return ke baad koi statement execute nahi hota
+2)Ek function sirf ek hi value return karta hai
+3)return ka datatype function ke return type se match hona chahiye
+
+🔹 return with void
+void show() {
+    cout << "Hello";
+    return;   // sirf function exit karega
+}
+👉 Yahan:
+koi value return nahi hoti
+sirf function end hota hai
+
+
+
+
+🔹 Interview Line (Yaad rakhne ke liye 💡)
+
+“Return statement function ka output caller ko deta hai aur function ko immediately stop kar deta hai.”
+
+-------------------Types of Function:------------------------------------------------------
+
+🔹 Type 1: No Argument, No Return
+void show() {
+    cout << "Hello";
+}
+
+🔹 Type 2: Argument, No Return
+void printSum(int a, int b) {
+    cout << a + b;
+}
+
+🔹 Type 3: No Argument, Return
+int getNumber() {
+    return 10;
+}
+
+🔹 Type 4: Argument + Return (Most Used ✅)
+int square(int x) {
+    return x * x;
+}
+
+
+------------------🔁 Function vs Loop (Important)------------------------
+
+Function	Loop
+Reusable	Not reusable
+Improves structure	Repeats logic
+Reduces code	Increases code
+🧠 Memory Concept (Short)
+
+When function is called → stack memory used
+
+Local variables destroyed after function ends
+
+❓ Common Questions
+
+1)
+❓ Can a function return multiple values?
+
+👉 Directly ❌
+👉 Using pointers / references / structures ✅
+
+2)
+❓ Can main() be called?
+
+👉 Technically yes, but not recommended
+
+3)
+❓ Can a function call itself?
+
+👉 Yes, it is called Recursion
+
+int fact(int n) {
+    if(n==0) return 1;
+    return n * fact(n-1);
+}
+
+✨ In One Line
+Function = Task-based reusable block of code
+
+-------------------------------1️⃣ What is Function Prototyping?--------------------------------
+
+
+👉 Function prototyping means telling the compiler in advance:
+
+the function name
+the return type
+the number and type of parameters
+
+🔑 In short:
+
+Function prototype = function declaration before use
+
+2️⃣ Why Do We Need Function Prototyping?
+
+C++ compiler reads code from top to bottom.
+❌ If a function is used before it is defined, compiler doesn’t know:
+
+what it returns
+how many arguments it takes
+So we use function prototype to inform the compiler beforehand.
+
+3️⃣ Example WITHOUT Function Prototype (❌ Error)
+
+EX:-
+
+#include<iostream>
+using namespace std;
+int main() {
+    int s = add(5, 3);   // compiler doesn't know add()
+    cout << s;
+}
+int add(int a, int b) {
+    return a + b;
+}
+
+❌ Compiler Error:
+'add' was not declared in this scope
+
+
+4️⃣ Example WITH Function Prototype (✅ Correct)
+
+EX:-
+
+#include<iostream>
+using namespace std;
+int add(int, int);   // function prototype
+int main() {
+    int s = add(5, 3);
+    cout << s;
+}
+int add(int a, int b) {
+    return a + b;
+}
+
+
+✔ Compiler now knows about add()
+✔ Program runs correctly
+
+
+//--------------------------Standard library function-----------------
+
+Function	Meaning	          Example
+sqrt(x)	   Square root	     sqrt(25) → 5
+pow(a,b)	a^b	             pow(2,3) → 8
+abs(x)	  Absolute value	 abs(-5) → 5
+ceil(x)	    Round up	     ceil(4.2) → 5
+floor(x)	Round down	     floor(4.9) → 4
+
+
+//--------------------------Scope of variable--------------------------
+
+Scope means where a variable is accessible (usable) in a program.
+
+🔑 One-line definition:
+Scope of a variable is the part of the program where the variable can be used.
+
+
+🧠 Why Scope is Important?
+
+->Prevents name conflicts
+->Controls memory usage
+->Improves readability & safety
+->Very important for functions & blocks
+
+Types of Variable Scope in C++
+
+1️⃣ Local Scope
+2️⃣ Global Scope
+3️⃣ Block Scope
+4️⃣ Function Parameter Scope
+5️⃣ Static Variable Scope
+6️⃣ Class Scope (basic idea)
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="https://images.openai.com/thumbnails/url/-VRo4nicu5mZUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw4yNan0NSgxCjfwrDTKdan0cyq0zItM94kodXV1c3IuTKlMDnMM8vApyCxKjCg1rDRQKwYASMcl2Q" alt="" width="400" height="400">
+    <img src="https://www.scaler.com/topics/images/difference-between-local-and-global-variable-in-python-thumbnail.webp" alt=""width="400" height="400">
+    <img src="https://www.oreilly.com/api/v2/epubs/urn%3Aorm%3Abook%3A0596004192/files/httpatomoreillycomsourceoreillyimages55188.png" alt=""width="400" height="300">
+    <img src="https://images.openai.com/thumbnails/url/NG9Vfnicu5mVUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw72LAqwzIgyDUtPcfXz9TBMNMipLE8pyykucLYMSjUqNvc2Cwv0N8hP9TGriErKMo1IVSsGAH0OJkE" alt=""width="200" height="300">
+    <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221219125726/Functions-in-C-768.png" alt=""width="300" height="300">
+    <img src="https://www.cs.emory.edu/~cheung/Courses/170/Syllabus/08/FIGS/param14c.gif" alt=""width="300" height="400">
+</body>
+</html>
+
+
+📊 Scope Comparison Table
+-------------------------------------------------------------------------------
+Type	    Where Declared	            Accessible Where	    Lifetime
+-------------------------------------------------------------------------------
+Local	    Inside function	           That function only	    Function ends
+Global	    Outside all functions	    Entire program	         Whole program
+Block	    Inside {}	                 That block only	     Block ends
+Parameter	Function arguments	        That function	        Function ends
+Static   	Inside function	             That function	          Whole program
+
+
+Memory Trick
+
+Local → Small area
+Global → Everywhere
+Block → Inside braces {}
+Static → Remembers value
+
+
+//--------------------Actual and Formal Parameter--------------------
+
+what is actual and formal parameter
+🔹 Actual Parameter & Formal Parameter (Simple + Detailed)
+1️⃣ What is an Actual Parameter?
+📌 Definition
+
+👉 Actual parameters are the values or variables passed to a function when it is called.
+🔑 In one line:
+Actual parameters appear in the function call.
+
+
+2️⃣ What is a Formal Parameter?
+📌 Definition
+
+👉 Formal parameters are the variables declared in the function definition that receive values from actual parameters.
+🔑 In one line:
+Formal parameters appear in the function definition.
+
+🧪 Example
+#include<iostream>
+using namespace std;
+
+void add(int a, int b) {   // formal parameters
+    cout << a + b;
+}
+int main() {
+    int x = 5, y = 3;
+    add(x, y);   // actual parameters
+}
+
+-> x and y are actual parameters
+->a , b are formal parameter
+
+
+// 3️⃣ How Actual & Formal Parameters Work Together
+// Function Call (main)
+// add(x, y)
+//   |
+//   | values copied
+//   ▼
+// Function Definition
+// add(a, b)
+
+
+// ✔ x → a
+// ✔ y → b
+// 4️⃣ Actual vs Formal Parameters (Comparison Table)
+
+// Feature     	Actual Parameter	    Formal Parameter
+// ____________________________________________________________________
+// Location        	Function call	    Function definition
+// Purpose	            Send data	        Receive data
+// Exists in       	Calling function	Called function
+// Example         	add(5,3)	        add(int a, int b)
+// ______________________________________________________________________
