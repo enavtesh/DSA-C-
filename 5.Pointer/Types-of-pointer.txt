@@ -1,0 +1,150 @@
+// Types of pointer 
+
+🔹======================1. Basic Pointer======================
+
+A pointer stores the address of another variable.
+
+int x = 10;
+int *p = &x;
+
+cout << p;   // address of x
+cout << *p;  // value of x (10)
+
+👉 p → address
+👉 *p → value at that address (dereferencing)
+
+🔹====================== 2. NULL Pointer======================
+
+A pointer that does not point to anything.
+
+int *p = NULL;   // or nullptr (modern C++)
+
+✔ Used to avoid garbage addresses
+✔ Always check before dereferencing
+
+🔹 ======================3. Void Pointer (Generic Pointer)======================
+
+A pointer that can store any type of address.
+
+int x = 5;
+void *p = &x;
+
+⚠ You cannot dereference directly:
+
+cout << *(int*)p;   // typecasting required
+🔹====================== 4. Pointer to Pointer (Double Pointer)======================
+
+Stores the address of another pointer.
+
+int x = 10;
+int *p = &x;
+int **q = &p;
+
+cout << **q;   // 10
+
+👉 Useful in:
+
+Dynamic memory
+Passing pointers to functions
+🔹====================== 5. Function Pointer======================
+
+Points to a function instead of a variable.
+
+int add(int a, int b){
+    return a + b;
+}
+
+int (*fp)(int, int) = add;
+
+cout << fp(2,3);  // 5
+
+👉 Used in:
+
+Callbacks
+Competitive programming tricks
+🔹====================== 6. Array Pointer (Pointer to Array)======================
+int arr[5] = {1,2,3,4,5};
+int *p = arr;  // points to first element
+
+cout << *(p+2);  // 3
+
+👉 Important:
+
+arr = address of first element
+Pointer arithmetic works here
+🔹====================== 7. Pointer to Array (Different from above ⚠)======================
+int arr[5];
+int (*p)[5] = &arr;
+
+👉 Difference:
+
+int *p → points to element
+int (*p)[5] → points to whole array
+🔹====================== 8. Constant Pointer======================
+(a) Pointer to Constant
+const int x = 10;
+const int *p = &x;
+
+✔ Cannot change value via pointer
+❌ *p = 20; (error)
+
+(b) Constant Pointer
+int x = 10;
+int *const p = &x;
+
+✔ Cannot change pointer
+❌ p = &y; (error)
+
+(c) Constant Pointer to Constant
+const int *const p = &x;
+
+✔ Nothing can be changed
+
+🔹====================== 9. Dangling Pointer======================
+
+Pointer pointing to freed or invalid memory.
+
+int *p = new int(10);
+delete p;
+// p is now dangling
+
+⚠ Dangerous → may cause crash
+
+🔹====================== 10. Wild Pointer======================
+
+Uninitialized pointer.
+
+int *p;  // no initialization
+
+⚠ Contains garbage value → very dangerous
+
+🔹====================== 11. Smart Pointer (C++ Advanced 🔥)======================
+
+From modern C++ (STL):
+
+#include <memory>
+unique_ptr<int> p = make_unique<int>(10);
+
+Types:
+
+unique_ptr
+shared_ptr
+weak_ptr
+
+👉 Used to avoid memory leaks (very important for interviews)
+
+🔹====================== 12. File Pointer (C concept)======================
+FILE *fp;
+
+👉 Used in file handling
+
+🔥 Important for DSA / Interviews
+
+Focus more on:
+
+Basic pointer
+Pointer arithmetic
+Pointer to pointer
+Array & pointer relation
+Dynamic memory (new, delete)
+Dangling & NULL pointer
