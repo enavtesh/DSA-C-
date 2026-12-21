@@ -1,0 +1,47 @@
+ what is recursion ?
+ 🔁 What is Recursion?
+
+Recursion = a function calling itself
+
+👉 Instead of solving the whole problem at once, we:
+
+Break it into smaller subproblems
+Solve each using the same function
+
+
+Some concept of PMI
+
+here f(n) is a big problem and f(n-1) is a smaller problem. we can solve the smaller problem 
+and then we can solve the bigger problem using the smaller problem. this is the idea of recursion.
+
+they have thre cases :
+principal of mathematical induction : we use the assumption to solve the bigger problem.
+
+1. base case : n = 1 or n = 0 do not need of formula we already know the answer for these cases. 
+2 . assumption : we assume that the smaller problem is already solved
+3. self work : we use the assumption to solve the bigger problem.
+
+
+🧠=================Basic Structure of Recursion========================
+void func() {
+    // Base Case (stop condition)
+    
+    // Recursive Call (self call)
+
+  
+}
+
+  Eg :
+    if(n==1)        // base case
+    return 1   
+
+    int ans = n * f(n-1);   // recursive call
+    return ans
+
+👉 Two most important parts:
+
+Base Case → stops infinite calls
+
+Recursive Call → reduces problem size
+
+
