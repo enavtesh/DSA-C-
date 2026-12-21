@@ -1,0 +1,32 @@
+
+ ===========IMP=====================
+ 4️⃣ Wrong data structure
+ Need	                      Use
+
+ Fast search	            Hash Map
+ Sorted data 	            Two pointers
+ Continuous subarray	    Sliding window
+
+ 🧠 How to Convert Brute Force → Optimized
+
+ Ask these 5 questions 👇
+
+ 1️⃣ Am I checking all pairs?
+
+ ➡️ Use Hashing / Two Pointers
+
+ 2️⃣ Am I checking all subarrays?
+
+ ➡️ Use Prefix Sum / Sliding Window
+
+ 3️⃣ Am I repeating calculations?
+
+ ➡️ Store result (prefix sum, hashmap)
+
+ 4️⃣ Is array sorted?
+
+ ➡️ Two pointer approach
+
+ 5️⃣ Continuous elements?
+
+ ➡️ Sliding window
